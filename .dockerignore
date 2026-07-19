@@ -1,0 +1,11 @@
+.git
+.github
+.venv
+__pycache__
+*.pyc
+.ipynb_checkpoints
+notebooks
+mlruns
+mlflow.db
+logs
+tests
