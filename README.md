@@ -74,11 +74,9 @@ http://localhost:8000/docs
 ```
 
 ---
-
-## 🏗️ System Architecture
-
 ```mermaid
-flowchart LR
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '16px'}}}%%
+flowchart TB
     subgraph DATA["📊 Data Pipeline"]
         direction LR
         A[📥 Raw Dataset] --> B[✅ Data Validation]
