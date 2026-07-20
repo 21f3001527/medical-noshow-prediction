@@ -79,27 +79,42 @@ http://localhost:8000/docs
 
 ```mermaid
 flowchart LR
-    A[📥 Raw Dataset] --> B[✅ Data Validation]
-    B --> C[🔎 EDA]
-    C --> D[🛠️ Feature Engineering]
-    D --> E[⚙️ Preprocessing]
-    E --> F[🤖 Model Training]
-    F --> G[📊 Model Evaluation]
-    G --> H[🧪 MLflow Tracking]
-    H --> I[📦 Model Registry]
-    I --> J[🚀 FastAPI]
-    J --> K[🐳 Docker]
-    K --> L[🔮 Prediction API]
+    subgraph DATA["📊 Data Pipeline"]
+        direction LR
+        A[📥 Raw Dataset] --> B[✅ Data Validation]
+        B --> C[🔎 EDA]
+        C --> D[🛠️ Feature Engineering]
+        D --> E[⚙️ Preprocessing]
+    end
 
-    style A fill:#e1f5fe
-    style L fill:#c8e6c9
+    subgraph MODEL["🤖 Modeling"]
+        direction LR
+        F[🤖 Model Training] --> G[📊 Model Evaluation]
+        G --> H[🧪 MLflow Tracking]
+        H --> I[📦 Model Registry]
+    end
+
+    subgraph SERVE["🚀 Serving"]
+        direction LR
+        J[🚀 FastAPI] --> K[🐳 Docker]
+        K --> L[🔮 Prediction API]
+    end
+
+    DATA --> MODEL --> SERVE
+
+    classDef dataStyle fill:#e1f5fe,stroke:#0288d1,stroke-width:1.5px,color:#01579b
+    classDef modelStyle fill:#fff3e0,stroke:#fb8c00,stroke-width:1.5px,color:#e65100
+    classDef serveStyle fill:#e8f5e9,stroke:#43a047,stroke-width:1.5px,color:#1b5e20
+
+    class A,B,C,D,E dataStyle
+    class F,G,H,I modelStyle
+    class J,K,L serveStyle
+
+    style DATA fill:#f0f9ff,stroke:#0288d1,stroke-width:1px
+    style MODEL fill:#fffaf0,stroke:#fb8c00,stroke-width:1px
+    style SERVE fill:#f1f8f4,stroke:#43a047,stroke-width:1px
 ```
 
-<p align="center">
-  <img src="docs/images/architecture.png" width="900" alt="System architecture diagram">
-</p>
-
-> A static image is included alongside the Mermaid diagram above so the architecture renders consistently everywhere the README is viewed (some Markdown viewers don't support Mermaid).
 
 Full breakdown: [`docs/architecture.md`](docs/architecture.md)
 
