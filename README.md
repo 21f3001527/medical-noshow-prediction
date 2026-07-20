@@ -9,39 +9,15 @@
 [![LightGBM](https://img.shields.io/badge/LightGBM-Model-9ACD32?style=flat-square&logo=leaflet&logoColor=white)](https://lightgbm.readthedocs.io/)
 [![MLflow](https://img.shields.io/badge/MLflow-Tracking-0194E2?style=flat-square&logo=mlflow&logoColor=white)](https://mlflow.org/)
 [![Docker](https://img.shields.io/badge/Docker-Containerized-2496ED?style=flat-square&logo=docker&logoColor=white)](https://www.docker.com/)
-[![Pytest](https://img.shields.io/badge/Pytest-29_Tests-0A9EDC?style=flat-square&logo=pytest&logoColor=white)](https://docs.pytest.org/)
-[![CI](https://img.shields.io/badge/CI-GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)](.github/workflows/ci.yml)
+[![CI](https://img.shields.io/badge/CI-passing-2088FF?style=flat-square&logo=githubactions&logoColor=white)](.github/workflows/ci.yml)
 [![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
 
-[![Live Demo](https://img.shields.io/badge/🚀_API_Demo-Render-46E3B7?style=for-the-badge)](https://medical-noshow-prediction.onrender.com)
-[![API Docs](https://img.shields.io/badge/📖_API_Docs-Swagger_UI-85EA2D?style=for-the-badge&logo=swagger&logoColor=white)](https://medical-noshow-prediction.onrender.com/docs)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Render-46E3B7?style=for-the-badge)](https://medical-noshow-prediction.onrender.com)
+[![API Docs](https://img.shields.io/badge/API_Docs-Swagger-85EA2D?style=for-the-badge&logo=swagger&logoColor=white)](https://medical-noshow-prediction.onrender.com/docs)
 
 </div>
 
 > **Note:** Hosted on Render's free tier — the service may take 30–60 seconds to wake up after periods of inactivity.
-
----
-
-## 📋 Table of Contents
-
-- [Project Highlights](#-project-highlights)
-- [Models Compared](#-models-compared)
-- [Model Performance](#-model-performance)
-- [System Architecture](#️-system-architecture)
-- [Repository Structure](#-repository-structure)
-- [Dataset](#-dataset)
-- [Pipeline Stages](#️-pipeline-stages)
-- [FastAPI REST API](#-fastapi-rest-api)
-- [MLflow Experiment Tracking](#-mlflow-experiment-tracking)
-- [SHAP Explainability](#-shap-explainability)
-- [Quick Start](#-quick-start)
-- [Testing](#-testing)
-- [Docker](#-docker)
-- [CI/CD](#-cicd)
-- [Documentation](#-documentation)
-- [Tech Stack](#️-tech-stack)
-- [Future Improvements](#-future-improvements)
-- [Author](#-author)
 
 ---
 
@@ -66,56 +42,6 @@
 ## 🤖 Models Compared
 
 Eight classifiers were trained and benchmarked before selecting the final model. Class imbalance (~80% show / ~20% no-show) was handled via `class_weight="balanced"` for linear/tree models and `scale_pos_weight` for boosting models.
-
-| Model | Imbalance Handling |
-|---|---|
-| Logistic Regression | `class_weight="balanced"` |
-| Decision Tree | `class_weight="balanced"` |
-| Random Forest | `class_weight="balanced"` |
-| Gradient Boosting | — |
-| AdaBoost | — |
-| Extra Trees | `class_weight="balanced"` |
-| XGBoost | `scale_pos_weight` |
-| **LightGBM** ✅ | `scale_pos_weight` |
-
-```python
-scale_pos_weight = (y_train == 0).sum() / (y_train == 1).sum()
-
-models = {
-    "Logistic Regression": LogisticRegression(
-        class_weight="balanced", max_iter=1000, random_state=42
-    ),
-    "Decision Tree": DecisionTreeClassifier(
-        class_weight="balanced", random_state=42
-    ),
-    "Random Forest": RandomForestClassifier(
-        class_weight="balanced", random_state=42, n_jobs=1
-    ),
-    "Gradient Boosting": GradientBoostingClassifier(
-        random_state=42
-    ),
-    "AdaBoost": AdaBoostClassifier(
-        random_state=42
-    ),
-    "Extra Trees": ExtraTreesClassifier(
-        class_weight="balanced", random_state=42, n_jobs=1
-    ),
-    "XGBoost": XGBClassifier(
-        scale_pos_weight=scale_pos_weight,
-        eval_metric="logloss",
-        random_state=42,
-        n_jobs=1
-    ),
-    "LightGBM": LGBMClassifier(
-        scale_pos_weight=scale_pos_weight,
-        random_state=42,
-        n_jobs=1,
-        verbose=-1
-    )
-}
-```
-
-All eight models were tracked and compared in **MLflow** (see [MLflow Experiment Tracking](#-mlflow-experiment-tracking)).
 
 **Baseline comparison (before hyperparameter tuning):**
 
@@ -179,12 +105,12 @@ Full breakdown: [`docs/architecture.md`](docs/architecture.md)
 
 ```text
 Medical-No-Show/
-├── app/                    # FastAPI application
-├── artifacts/              # Trained model, preprocessor
-├── configs/                # Configuration files
-├── data/                   # Raw and processed datasets
-├── docs/                   # Architecture, API docs, screenshots
-├── notebooks/               # 01-09, data understanding → inference
+├── app/                     # FastAPI application
+├── artifacts/               # Trained model, preprocessor
+├── configs/                 # Configuration files
+├── data/                    # Raw and processed datasets
+├── docs/                    # Architecture, API docs, screenshots
+├── notebooks/                # 01-09, data understanding → inference
 ├── src/                     # Data ingestion utilities
 ├── tests/                   # 29 automated tests
 ├── .github/workflows/       # CI/CD pipeline
@@ -388,13 +314,5 @@ Workflow file: [`.github/workflows/ci.yml`](.github/workflows/ci.yml)
 
 [![GitHub](https://img.shields.io/badge/GitHub-21f3001527-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/21f3001527)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-rajeev245-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://linkedin.com/in/rajeev245)
-
-</div>
-
----
-
-<div align="center">
-
-⭐ **If you found this project useful, consider giving it a star!** ⭐
 
 </div>
