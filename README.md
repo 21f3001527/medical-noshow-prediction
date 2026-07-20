@@ -13,7 +13,7 @@
 [![CI](https://img.shields.io/badge/CI-GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)](.github/workflows/ci.yml)
 [![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
 
-[![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-Render-46E3B7?style=for-the-badge)](https://medical-noshow-prediction.onrender.com)
+[![Live Demo](https://img.shields.io/badge/🚀_API_Demo-Render-46E3B7?style=for-the-badge)](https://medical-noshow-prediction.onrender.com)
 [![API Docs](https://img.shields.io/badge/📖_API_Docs-Swagger_UI-85EA2D?style=for-the-badge&logo=swagger&logoColor=white)](https://medical-noshow-prediction.onrender.com/docs)
 
 </div>
@@ -25,6 +25,7 @@
 ## 📋 Table of Contents
 
 - [Project Highlights](#-project-highlights)
+- [Models Compared](#-models-compared)
 - [Model Performance](#-model-performance)
 - [System Architecture](#️-system-architecture)
 - [Repository Structure](#-repository-structure)
@@ -59,6 +60,76 @@
 | ✅ | 29 automated tests |
 | 🔄 | GitHub Actions CI/CD |
 | ☁️ | Live deployment on Render |
+
+---
+
+## 🤖 Models Compared
+
+Eight classifiers were trained and benchmarked before selecting the final model. Class imbalance (~80% show / ~20% no-show) was handled via `class_weight="balanced"` for linear/tree models and `scale_pos_weight` for boosting models.
+
+| Model | Imbalance Handling |
+|---|---|
+| Logistic Regression | `class_weight="balanced"` |
+| Decision Tree | `class_weight="balanced"` |
+| Random Forest | `class_weight="balanced"` |
+| Gradient Boosting | — |
+| AdaBoost | — |
+| Extra Trees | `class_weight="balanced"` |
+| XGBoost | `scale_pos_weight` |
+| **LightGBM** ✅ | `scale_pos_weight` |
+
+```python
+scale_pos_weight = (y_train == 0).sum() / (y_train == 1).sum()
+
+models = {
+    "Logistic Regression": LogisticRegression(
+        class_weight="balanced", max_iter=1000, random_state=42
+    ),
+    "Decision Tree": DecisionTreeClassifier(
+        class_weight="balanced", random_state=42
+    ),
+    "Random Forest": RandomForestClassifier(
+        class_weight="balanced", random_state=42, n_jobs=1
+    ),
+    "Gradient Boosting": GradientBoostingClassifier(
+        random_state=42
+    ),
+    "AdaBoost": AdaBoostClassifier(
+        random_state=42
+    ),
+    "Extra Trees": ExtraTreesClassifier(
+        class_weight="balanced", random_state=42, n_jobs=1
+    ),
+    "XGBoost": XGBClassifier(
+        scale_pos_weight=scale_pos_weight,
+        eval_metric="logloss",
+        random_state=42,
+        n_jobs=1
+    ),
+    "LightGBM": LGBMClassifier(
+        scale_pos_weight=scale_pos_weight,
+        random_state=42,
+        n_jobs=1,
+        verbose=-1
+    )
+}
+```
+
+All eight models were tracked and compared in **MLflow** (see [MLflow Experiment Tracking](#-mlflow-experiment-tracking)).
+
+**Baseline comparison (before hyperparameter tuning):**
+
+| Model | Accuracy | Precision | Recall | F1 Score | ROC-AUC | CV F1 Score |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| **LightGBM** ✅ | 0.5996 | 0.3117 | **0.8140** | 0.4508 | **0.7364** | 0.4532 |
+| XGBoost | 0.6268 | 0.3189 | 0.7470 | 0.4470 | 0.7320 | 0.4497 |
+| Logistic Regression | 0.6361 | 0.3080 | 0.6437 | 0.4166 | 0.6828 | 0.4198 |
+| Random Forest | 0.7397 | 0.3655 | 0.3926 | 0.3785 | 0.7229 | 0.3803 |
+| Decision Tree | 0.7296 | 0.3310 | 0.3323 | 0.3316 | 0.5814 | 0.3223 |
+| Extra Trees | 0.7783 | 0.3963 | 0.1875 | 0.2546 | 0.6963 | 0.2452 |
+| Gradient Boosting | 0.7981 | 0.5091 | 0.0063 | 0.0124 | 0.7285 | 0.0117 |
+
+**LightGBM** was selected as the final model — despite a lower raw accuracy, it delivers by far the best **recall (0.814)** and top **ROC-AUC (0.736)**, which matters most for this problem: missing a likely no-show is far costlier than a false alarm. Models like Gradient Boosting and Extra Trees show the opposite failure mode — high accuracy but near-zero recall, meaning they mostly just predict "will show" and miss almost all actual no-shows. LightGBM was then hyperparameter-tuned to reach the final metrics shown below.
 
 ---
 
@@ -290,7 +361,7 @@ Workflow file: [`.github/workflows/ci.yml`](.github/workflows/ci.yml)
 | **Language** | Python |
 | **Data** | Pandas, NumPy |
 | **Visualization** | Matplotlib, Seaborn |
-| **Machine Learning** | Scikit-learn, LightGBM |
+| **Machine Learning** | Scikit-learn, LightGBM, XGBoost |
 | **Explainability** | SHAP, Fairlearn |
 | **API** | FastAPI |
 | **MLOps** | MLflow |
