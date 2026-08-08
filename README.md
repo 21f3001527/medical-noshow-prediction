@@ -10,6 +10,7 @@
 [![MLflow](https://img.shields.io/badge/MLflow-Tracking-0194E2?style=flat-square&logo=mlflow&logoColor=white)](https://mlflow.org/)
 [![Docker](https://img.shields.io/badge/Docker-Containerized-2496ED?style=flat-square&logo=docker&logoColor=white)](https://www.docker.com/)
 [![CI](https://img.shields.io/badge/CI-passing-2088FF?style=flat-square&logo=githubactions&logoColor=white)](.github/workflows/ci.yml)
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-Render-46E3B7?style=for-the-badge)](https://medical-noshow-prediction.onrender.com)
 [![API Docs](https://img.shields.io/badge/API_Docs-Swagger-85EA2D?style=for-the-badge&logo=swagger&logoColor=white)](https://medical-noshow-prediction.onrender.com/docs)
@@ -127,12 +128,13 @@ Medical-No-Show/
 ├── artifacts/               # Trained model, preprocessor
 ├── configs/                 # Configuration files
 ├── data/                    # Raw and processed datasets
-├── docs/                    # Architecture, API docs, screenshots
+├── docs/                    # Architecture, API docs, screenshots, demo GIF
 ├── notebooks/                # 01-09, data understanding → inference
 ├── src/                     # Data ingestion utilities
 ├── tests/                   # 29 automated tests
 ├── .github/workflows/       # CI/CD pipeline
 ├── Dockerfile
+├── LICENSE
 ├── requirements.txt
 ├── requirements-docker.txt
 ├── pyproject.toml
