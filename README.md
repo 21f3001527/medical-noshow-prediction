@@ -27,6 +27,7 @@ This project develops an end-to-end machine learning system to predict whether a
 ---
 
 ## 🚀 Live Demo
+![Demo](docs/images/demo.gif)
 
 | | |
 |---|---|
